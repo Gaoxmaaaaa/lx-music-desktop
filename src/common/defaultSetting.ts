@@ -145,6 +145,15 @@ const defaultSetting: LX.AppSetting = {
   'sync.server.maxSsnapshotNum': 5,
   'sync.client.host': '',
 
+  'sync.webdav.enable': false,
+  'sync.webdav.url': '',
+  'sync.webdav.path': '/lx-music',
+  'sync.webdav.username': '',
+  'sync.webdav.password': '',
+  'sync.webdav.syncList': true,
+  'sync.webdav.syncSources': true,
+  'sync.webdav.conflictMode': 'merge',
+
   'openAPI.enable': false,
   'openAPI.port': '23330',
   'openAPI.bindLan': false,

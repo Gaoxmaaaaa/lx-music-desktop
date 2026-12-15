@@ -81,5 +81,28 @@ declare namespace LX {
       dislike?: false | DislikeConfig
     }
     type SupportedFeatures = Partial<{ [k in keyof EnabledFeatures]: number }>
+
+    type WebdavSyncStatusType = 'idle' | 'syncing' | 'success' | 'error'
+
+    interface WebdavSyncStatus {
+      status: WebdavSyncStatusType
+      message: string
+      lastSyncAt: number
+      syncing: boolean
+    }
+
+    interface WebdavActionResult {
+      ok: boolean
+      message: string
+    }
+
+    interface WebdavSyncResult extends WebdavActionResult {
+      listUpdated?: boolean
+      remoteListUpdated?: boolean
+      sourcesUpdated?: boolean
+      remoteSourcesUpdated?: boolean
+    }
+
+    type WebdavSyncActions = SyncAction<'get_status'> | SyncAction<'test'> | SyncAction<'sync'>
   }
 }

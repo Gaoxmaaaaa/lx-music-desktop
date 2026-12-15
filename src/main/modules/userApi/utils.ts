@@ -150,3 +150,46 @@ export const setAllowShowUpdateAlert = (id: string, enable: boolean) => {
 export const getScript = async(id: string) => {
   return inflateScript(scripts.get(id) ?? '')
 }
+
+/**
+ * 获取包含脚本内容的完整自定义源列表（script 为已压缩的 gz_ 字符串，与 user_api.json 存储格式一致）
+ */
+export const getUserApisFullData = (): LX.UserApi.UserApiInfoFull[] => {
+  const list: LX.UserApi.UserApiInfoFull[] = []
+  for (const api of getUserApis()) {
+    const script = scripts.get(api.id)
+    if (!script) continue
+    list.push({ ...api, script })
+  }
+  return list
+}
+
+/**
+ * 用外部数据（例如 WebDAV 同步结果）整体替换自定义源列表，并写入 user_api.json
+ * @returns 替换后的音源信息列表
+ */
+export const replaceUserApis = (apis: LX.UserApi.UserApiInfoFull[]): LX.UserApi.UserApiInfo[] => {
+  const list: LX.UserApi.UserApiInfo[] = []
+  const newScripts = new Map<string, string>()
+  const addedIds = new Set<string>()
+  for (const api of apis) {
+    if (!api || typeof api.id !== 'string' || !api.id || typeof api.script !== 'string' || !api.script) continue
+    if (addedIds.has(api.id)) continue
+    addedIds.add(api.id)
+    const { script, ...info } = api
+    list.push({
+      id: info.id,
+      name: info.name ?? '',
+      description: info.description ?? '',
+      ...(info.author ? { author: info.author } : {}),
+      ...(info.homepage ? { homepage: info.homepage } : {}),
+      ...(info.version ? { version: info.version } : {}),
+      allowShowUpdateAlert: info.allowShowUpdateAlert ?? true,
+    })
+    newScripts.set(api.id, script)
+  }
+  userApis = list
+  scripts = newScripts
+  saveData()
+  return list
+}

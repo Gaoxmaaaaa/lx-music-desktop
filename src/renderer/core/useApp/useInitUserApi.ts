@@ -1,9 +1,10 @@
 import { onBeforeUnmount, watch } from '@common/utils/vueTools'
 import { useI18n } from '@renderer/plugins/i18n'
-import { onUserApiStatus, getUserApiList, sendUserApiRequest as sendUserApiRequestRemote, userApiRequestCancel, onShowUserApiUpdateAlert } from '@renderer/utils/ipc'
+import { onUserApiListChanged, onUserApiStatus, getUserApiList, sendUserApiRequest as sendUserApiRequestRemote, userApiRequestCancel, onShowUserApiUpdateAlert } from '@renderer/utils/ipc'
 import { openUrl } from '@common/utils/electron'
 import { qualityList, userApi } from '@renderer/store'
-import { appSetting } from '@renderer/store/setting'
+import { appSetting, updateSetting } from '@renderer/store/setting'
+import apiSourceInfo from '@renderer/utils/musicSdk/api-source-info'
 import { dialog } from '@renderer/plugins/Dialog'
 import { setUserApi } from '@renderer/core/apiSource'
 
@@ -165,9 +166,20 @@ export default () => {
     }
   })
 
+  // WebDAV 同步更新了自定义音源列表时刷新界面数据
+  const rUserApiListChanged = onUserApiListChanged(({ params: list }) => {
+    userApi.list = list
+    const currentApiSource = appSetting['common.apiSource']
+    if (/^user_api/.test(currentApiSource) && !list.some(api => api.id === currentApiSource)) {
+      const backApiId = apiSourceInfo.find(api => !api.disabled)?.id ?? list[0]?.id ?? ''
+      updateSetting({ 'common.apiSource': backApiId })
+    }
+  })
+
   onBeforeUnmount(() => {
     rUserApiStatus()
     rUserApiShowUpdateAlert()
+    rUserApiListChanged()
   })
 
   return async() => {

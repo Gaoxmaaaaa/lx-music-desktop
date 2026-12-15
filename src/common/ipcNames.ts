@@ -134,6 +134,9 @@ const modules = {
     sync_action: 'sync_action',
     sync_get_server_devices: 'sync_get_server_devices',
     sync_remove_server_device: 'sync_remove_server_device',
+    webdav_sync_action: 'webdav_sync_action',
+    webdav_sync_status: 'webdav_sync_status',
+    user_api_list_changed: 'user_api_list_changed',
 
     process_new_desktop_lyric_client: 'process_new_desktop_lyric_client',
 

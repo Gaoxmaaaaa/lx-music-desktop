@@ -665,6 +665,46 @@ declare global {
        */
       'sync.client.host': string
 
+      /**
+       * 是否启用 WebDAV 数据同步
+       */
+      'sync.webdav.enable': boolean
+
+      /**
+       * WebDAV 服务地址（例如坚果云 https://dav.jianguoyun.com/dav/）
+       */
+      'sync.webdav.url': string
+
+      /**
+       * WebDAV 远程目录（例如 /lx-music）
+       */
+      'sync.webdav.path': string
+
+      /**
+       * WebDAV 账号
+       */
+      'sync.webdav.username': string
+
+      /**
+       * WebDAV 密码（坚果云为应用密码）
+       */
+      'sync.webdav.password': string
+
+      /**
+       * WebDAV 同步是否包含音乐列表
+       */
+      'sync.webdav.syncList': boolean
+
+      /**
+       * WebDAV 同步是否包含自定义音源
+       */
+      'sync.webdav.syncSources': boolean
+
+      /**
+       * WebDAV 音乐列表冲突处理方式
+       */
+      'sync.webdav.conflictMode': 'merge' | 'localOverwrite' | 'remoteOverwrite'
+
 
       /**
        * 是否启用开放API服务

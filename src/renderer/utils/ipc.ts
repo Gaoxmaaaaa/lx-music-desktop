@@ -139,6 +139,12 @@ export const onShowUserApiUpdateAlert = (listener: LX.IpcRendererEventListenerPa
 export const setAllowShowUserApiUpdateAlert = async(id: string, enable: boolean): Promise<void> => {
   return rendererInvoke(WIN_MAIN_RENDERER_EVENT_NAME.user_api_set_allow_update_alert, { id, enable })
 }
+export const onUserApiListChanged = (listener: LX.IpcRendererEventListenerParams<LX.UserApi.UserApiInfo[]>): RemoveListener => {
+  rendererOn(WIN_MAIN_RENDERER_EVENT_NAME.user_api_list_changed, listener)
+  return () => {
+    rendererOff(WIN_MAIN_RENDERER_EVENT_NAME.user_api_list_changed, listener)
+  }
+}
 export const onUserApiStatus = (listener: LX.IpcRendererEventListenerParams<LX.UserApi.UserApiStatus>): RemoveListener => {
   rendererOn(WIN_MAIN_RENDERER_EVENT_NAME.user_api_status, listener)
   return () => {
@@ -156,6 +162,22 @@ export const sendUserApiRequest = async({ requestKey, data }: LX.UserApi.UserApi
 }
 export const userApiRequestCancel = (requestKey: LX.UserApi.UserApiRequestCancelParams) => {
   rendererSend(WIN_MAIN_RENDERER_EVENT_NAME.request_user_api_cancel, requestKey)
+}
+
+export const getWebdavSyncStatus = async(): Promise<LX.Sync.WebdavSyncStatus> => {
+  return rendererInvoke<LX.Sync.WebdavSyncActions, LX.Sync.WebdavSyncStatus>(WIN_MAIN_RENDERER_EVENT_NAME.webdav_sync_action, { action: 'get_status' })
+}
+export const testWebdavSync = async(): Promise<LX.Sync.WebdavActionResult> => {
+  return rendererInvoke<LX.Sync.WebdavSyncActions, LX.Sync.WebdavActionResult>(WIN_MAIN_RENDERER_EVENT_NAME.webdav_sync_action, { action: 'test' })
+}
+export const runWebdavSync = async(): Promise<LX.Sync.WebdavSyncResult> => {
+  return rendererInvoke<LX.Sync.WebdavSyncActions, LX.Sync.WebdavSyncResult>(WIN_MAIN_RENDERER_EVENT_NAME.webdav_sync_action, { action: 'sync' })
+}
+export const onWebdavSyncStatus = (listener: LX.IpcRendererEventListenerParams<LX.Sync.WebdavSyncStatus>): RemoveListener => {
+  rendererOn(WIN_MAIN_RENDERER_EVENT_NAME.webdav_sync_status, listener)
+  return () => {
+    rendererOff(WIN_MAIN_RENDERER_EVENT_NAME.webdav_sync_status, listener)
+  }
 }
 
 // export const setDesktopLyricInfo = (type, data, info) => {

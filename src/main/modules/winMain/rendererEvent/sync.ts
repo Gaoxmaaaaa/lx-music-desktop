@@ -11,6 +11,7 @@ import {
   getServerDevices,
   removeServerDevice,
 } from '@main/modules/sync'
+import { getWebdavSyncStatus, runWebdavSync, testWebdavConnection } from '@main/modules/sync/webdav'
 import { sendEvent } from '../main'
 
 
@@ -43,6 +44,14 @@ export default () => {
   })
   mainHandle<string>(WIN_MAIN_RENDERER_EVENT_NAME.sync_remove_server_device, async({ params: clientId }) => {
     await removeServerDevice(clientId)
+  })
+  mainHandle<LX.Sync.WebdavSyncActions, any>(WIN_MAIN_RENDERER_EVENT_NAME.webdav_sync_action, async({ params: data }) => {
+    switch (data.action) {
+      case 'get_status': return getWebdavSyncStatus()
+      case 'test': return testWebdavConnection()
+      case 'sync': return runWebdavSync()
+      default: break
+    }
   })
 }
 
